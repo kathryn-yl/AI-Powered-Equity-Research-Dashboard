@@ -1,5 +1,5 @@
 """
-NVIDIA (or any ticker) news scraper + investment research metrics.
+Equity research news scraper + investment research metrics for any ticker.
 
 Usable two ways:
   * imported by app.py (the Streamlit dashboard)
@@ -270,6 +270,7 @@ def market_metrics(ticker: str = "NVDA") -> dict:
     price = g("currentPrice") or g("regularMarketPrice")
     prev = g("previousClose")
     out = {
+        "name": g("shortName") or g("longName"),
         "price": price,
         "change_pct": round((price / prev - 1) * 100, 2) if price and prev else None,
         "market_cap": g("marketCap"),

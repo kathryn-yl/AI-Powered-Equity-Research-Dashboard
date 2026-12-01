@@ -1,7 +1,9 @@
-# Investment Research Dashboard (Python)
+# AI-Powered Equity Research Dashboard
 
-Scrapes news (default: NVDA) from public RSS feeds, scores it, and combines it with market and
-fundamental data into a Streamlit dashboard, plus a CLI that writes CSV/JSON/Markdown reports.
+Enter any stock ticker to get news sentiment, analyst actions and key valuation metrics in one dashboard.
+
+Scrapes the company's news from public RSS feeds, scores it, and combines it with market and
+fundamental data from Yahoo Finance. Also includes a CLI that writes CSV/JSON/Markdown reports.
 
 ## Setup
 ```bash

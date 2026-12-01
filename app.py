@@ -1,5 +1,6 @@
 """
-NVIDIA investment research dashboard.
+AI-powered equity research dashboard: enter any ticker to scrape its news
+and see key investment research metrics.
 Run:  streamlit run app.py
 """
 import json
@@ -12,13 +13,14 @@ import streamlit as st
 
 import research as R
 
-st.set_page_config(page_title="NVIDIA Research Dashboard", page_icon="📈", layout="wide")
+st.set_page_config(page_title="AI-Powered Equity Research Dashboard", page_icon="📈", layout="wide")
 
 # ----------------------------- Sidebar ------------------------------------- #
 with st.sidebar:
     st.header("Settings")
-    ticker = st.text_input("Ticker", "NVDA").upper().strip()
-    company = st.text_input("Company name (for news search)", "Nvidia")
+    ticker = st.text_input("Ticker", "NVDA", help="Any US-listed stock, e.g. AAPL, MSFT, TSLA").upper().strip()
+    company = st.text_input("Company name (optional)", "",
+                            help="Used for the news search. Leave blank to fill it in automatically.").strip()
     days = st.slider("News lookback (days)", 1, 30, 14)
     feeds = st.multiselect("News sources", list(R.FEEDS), default=["Google News", "Yahoo Finance", "Nasdaq"])
     period = st.selectbox("Price history", ["1mo", "3mo", "6mo", "1y", "2y"], index=2)
@@ -31,15 +33,21 @@ with st.sidebar:
 # ----------------------------- Data ---------------------------------------- #
 @st.cache_data(ttl=900, show_spinner=False)
 def load(ticker, company, days, feeds, period):
-    df = R.news_frame(R.scrape_news(ticker, company, days, feeds))
     mkt = R.market_metrics(ticker)
+    name = company or mkt.get("name") or ticker  # auto-fill company name from Yahoo
+    df = R.news_frame(R.scrape_news(ticker, name, days, feeds))
     hist = R.price_history(ticker, period)
     fin = R.quarterly_financials(ticker)
     recs = R.analyst_ratings(ticker)
     return df, mkt, hist, fin, recs
 
 
-with st.spinner("Scraping news and pulling market data…"):
+if not ticker:
+    st.title("AI-Powered Equity Research Dashboard")
+    st.info("Enter a stock ticker in the sidebar to get started.")
+    st.stop()
+
+with st.spinner(f"Scraping news and pulling market data for {ticker}…"):
     df, mkt, hist, fin, recs = load(ticker, company, days, tuple(feeds), period)
 news = R.news_metrics(df, mkt.get("price"))
 
@@ -49,7 +57,8 @@ def fmt(v, pre="", suf="", nd=2):
 
 
 # ----------------------------- Header -------------------------------------- #
-st.title(f"{ticker} investment research dashboard")
+st.title("AI-Powered Equity Research Dashboard")
+st.header(f"{mkt.get('name') or company or ticker} ({ticker})", divider="gray")
 st.caption(f"Updated {datetime.now():%b %d, %Y %H:%M} · {news.get('articles', 0)} articles from "
            f"{news.get('sources', 0)} sources over the last {days} days · Not investment advice")
 
