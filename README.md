@@ -1,6 +1,6 @@
-# NVIDIA Investment Research Dashboard (Python)
+# Investment Research Dashboard (Python)
 
-Scrapes NVIDIA news from public RSS feeds, scores it, and combines it with market and
+Scrapes news (default: NVDA) from public RSS feeds, scores it, and combines it with market and
 fundamental data into a Streamlit dashboard, plus a CLI that writes CSV/JSON/Markdown reports.
 
 ## Setup
