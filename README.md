@@ -4,9 +4,7 @@ Type in any U.S. stock ticker and get a one-page research snapshot: what the new
 
 The app scrapes recent headlines from public RSS feeds, scores their sentiment with a finance-tuned model, pulls out analyst upgrades and price targets, and combines all of it with market and fundamental data from Yahoo Finance. It runs as an interactive **Streamlit** dashboard or as a **command-line** tool that writes reports, and it also ships as an app on [Anna](https://anna.partners).
 
-<!-- Add your Streamlit Community Cloud link here:
-**Live demo:** https://YOUR-APP.streamlit.app
--->
+**Live demo:** https://ai-powered-equity-research-dashboard.streamlit.app/
 
 ## Features
 
