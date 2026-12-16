@@ -31,4 +31,15 @@ quarterly revenue + gross margin, daily sentiment vs volume, topic breakdown, fi
 - Tune `TOPICS`, `FINANCE_LEXICON`, `BROKERS` for better tagging.
 - Schedule `python research.py` with cron to build a daily history of reports.
 
+## Anna app: Equity Research Workbench
+
+The [`anna-app/`](anna-app/) folder contains this project as an app for [Anna](https://anna.partners). It has the same data pipeline (`research.py`) behind a research workspace whose analysis all runs in the app window:
+
+- **Watchlist and comparison**: a sortable table (valuation, growth, analyst and personal upside, 1Y return, volatility, beta, news tone) and a relative-performance chart.
+- **Chart & risk**: price with SMA 20/50/200 and a benchmark overlay; CAGR, Sharpe, Sortino, max drawdown, historical VaR/CVaR, beta, correlation, rolling volatility and RSI for any range.
+- **News workbench**: filter headlines by topic and tone, correct any sentiment score, and the weighted tone recalculates.
+- **Notes and export**: thesis, catalysts, risks, your own target, a dated journal, and Markdown/CSV/JSON export.
+
+See [`anna-app/README.md`](anna-app/README.md) for the structure and how to push it to Anna, and [ANNA-PRIVACY.md](ANNA-PRIVACY.md) for its privacy policy.
+
 Not investment advice: sentiment is a lexicon score of headlines, not a forecast.

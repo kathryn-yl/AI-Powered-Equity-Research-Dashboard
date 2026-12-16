@@ -1,0 +1,118 @@
+{
+  "name": "tool-kathy-equity-research-ntx4rhmj",
+  "display_name": "Equity Research",
+  "version": "0.2.1",
+  "description": "News sentiment, analyst actions and valuation metrics for any stock ticker.",
+  "author": "Equity Research",
+  "tools": [
+    {
+      "name": "research_snapshot",
+      "description": "One-call research snapshot for a stock: price and valuation (P/E, PEG, margins, growth), analyst consensus and target upside, news sentiment, topic mix, analyst upgrades/downgrades found in the news, and the latest headlines with links.",
+      "parameters": [
+        {
+          "name": "ticker",
+          "type": "string",
+          "required": true,
+          "description": "Stock ticker, e.g. NVDA, AAPL, TSM, 2330.TW"
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "required": false,
+          "default": 7,
+          "description": "News lookback in days, 1 to 30. Default 7."
+        },
+        {
+          "name": "company",
+          "type": "string",
+          "required": false,
+          "description": "Optional company name to improve the news search."
+        }
+      ],
+      "timeout": 120
+    },
+    {
+      "name": "market_metrics",
+      "description": "Price, market cap, valuation ratios, margins, growth and analyst price targets for a stock.",
+      "parameters": [
+        {
+          "name": "ticker",
+          "type": "string",
+          "required": true,
+          "description": "Stock ticker, e.g. NVDA, AAPL, TSM, 2330.TW"
+        }
+      ],
+      "timeout": 90
+    },
+    {
+      "name": "news_signals",
+      "description": "Recent headlines for a stock, each scored for sentiment and tagged by topic, plus aggregate news signals and analyst actions detected in headlines.",
+      "parameters": [
+        {
+          "name": "ticker",
+          "type": "string",
+          "required": true,
+          "description": "Stock ticker, e.g. NVDA, AAPL, TSM, 2330.TW"
+        },
+        {
+          "name": "days",
+          "type": "integer",
+          "required": false,
+          "default": 7,
+          "description": "News lookback in days, 1 to 30. Default 7."
+        },
+        {
+          "name": "company",
+          "type": "string",
+          "required": false,
+          "description": "Optional company name to improve the news search."
+        }
+      ],
+      "timeout": 120
+    },
+    {
+      "name": "price_history",
+      "description": "Daily adjusted closing prices and volume for a stock, plus the same series for a benchmark (default SPY), for charting and return/risk analysis.",
+      "parameters": [
+        {
+          "name": "ticker",
+          "type": "string",
+          "required": true,
+          "description": "Stock ticker, e.g. NVDA, AAPL, TSM, 2330.TW"
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "required": false,
+          "default": "2y",
+          "description": "History length: 6mo, 1y, 2y or 5y. Default 2y."
+        },
+        {
+          "name": "benchmark",
+          "type": "string",
+          "required": false,
+          "default": "SPY",
+          "description": "Benchmark ticker for beta/correlation. Default SPY; empty string to skip."
+        }
+      ],
+      "timeout": 90
+    },
+    {
+      "name": "fundamentals",
+      "description": "Quarterly revenue, gross profit, net income, diluted EPS, gross margin and revenue YoY growth, plus monthly analyst rating counts (strong buy to sell).",
+      "parameters": [
+        {
+          "name": "ticker",
+          "type": "string",
+          "required": true,
+          "description": "Stock ticker, e.g. NVDA, AAPL, TSM, 2330.TW"
+        }
+      ],
+      "timeout": 90
+    }
+  ],
+  "runtime": {
+    "type": "uv",
+    "min_version": "0.1.0"
+  }
+}

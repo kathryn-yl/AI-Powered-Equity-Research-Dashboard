@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Equity Research Workbench</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./anna-tool-ids.js"></script>
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <header class="bar">
+    <button id="back" class="ghost" hidden aria-label="Back to watchlist">‹ Watchlist</button>
+    <strong id="title" class="title">Watchlist</strong>
+    <span class="grow"></span>
+    <button id="exportBtn" class="ghost">Export</button>
+    <button id="settingsBtn" class="ghost" aria-label="Settings">Settings</button>
+  </header>
+  <p id="status" class="status" role="status"></p>
+  <main id="view"></main>
+  <div id="modal" class="modal" hidden></div>
+</body>
+</html>

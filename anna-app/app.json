@@ -1,0 +1,18 @@
+{
+  "slug": "investment-research-dashboard",
+  "name": "Equity Research Workbench",
+  "version": "0.2.0",
+  "tagline": "Watchlist, risk analytics, news workbench and research notes for any stock",
+  "description": "A research workspace for individual stocks. Build a watchlist and compare valuation, growth, analyst upside, 1-year return, volatility and beta side by side, with a relative-performance chart. Open any ticker for an interactive price chart with moving averages and a benchmark overlay, plus return and risk statistics for any range: CAGR, Sharpe, Sortino, max drawdown, historical VaR and CVaR, beta and correlation, rolling volatility and RSI. The news workbench groups recent headlines by topic, scores their tone, and lets you correct any score; the weighted tone recalculates from your corrections. Keep a thesis, catalysts, risks, your own price target and a dated journal for each stock, and export research notes (Markdown), headlines, prices and the watchlist (CSV), or back up everything as JSON. All analysis runs in the app window on data saved locally, so your watchlist, charts, stats and notes stay available without fetching again. You can also ask the Anna agent about any ticker in chat. Research aid only, not investment advice.",
+  "category": "data",
+  "bundled_executas": {
+    "equity-research": {
+      "path": "executas/equity-research"
+    }
+  },
+  "logo_file": "listing/logo.png",
+  "screenshots": [
+    "listing/screenshot-1-watchlist.png",
+    "listing/screenshot-2-chart-risk.png"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 4,
+  "required_executas": [
+    {
+      "tool_id": "bundled:equity-research"
+    }
+  ],
+  "system_prompt_addendum": "This app's window is a research workbench the user operates directly. In chat, only when the user asks about a stock, you may call the equity-research tool (market_metrics, news_signals, price_history, fundamentals, or research_snapshot for an overview) and report the figures it returns with their dates. Sentiment scores are keyword-based estimates. Never tell the user to buy or sell.",
+  "tags": [
+    "finance",
+    "stocks",
+    "research",
+    "watchlist",
+    "risk",
+    "portfolio-tools",
+    "notes"
+  ],
+  "ui": {
+    "bundle": {
+      "format": "static-spa",
+      "entry": "index.html",
+      "external_origins": []
+    },
+    "views": [
+      {
+        "name": "main",
+        "title": "Equity Research Workbench",
+        "default": true,
+        "default_size": {
+          "w": 900,
+          "h": 720
+        },
+        "min_size": {
+          "w": 400,
+          "h": 480
+        }
+      }
+    ],
+    "csp_overrides": {},
+    "state_merge": "last_writer_wins"
+  }
+}

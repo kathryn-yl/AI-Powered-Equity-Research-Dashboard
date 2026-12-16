@@ -1,0 +1,36 @@
+{
+  "slug": "equity-research",
+  "name": "Equity Research",
+  "version": "0.2.1",
+  "executa_type": "tool",
+  "tool_id": "tool-kathy-equity-research-ntx4rhmj",
+  "description": "Scrapes recent news for any stock, scores sentiment, extracts analyst actions, and returns valuation and fundamental metrics.",
+  "type": "python",
+  "distribution": {
+    "active": "uv",
+    "profiles": {
+      "local": {
+        "type": "local",
+        "executable_name": "tool-kathy-equity-research-ntx4rhmj",
+        "supports_protocol": true,
+        "capabilities": [
+          "search",
+          "analyze",
+          "report"
+        ]
+      },
+      "uv": {
+        "type": "uv",
+        "package_name": "tool-kathy-equity-research-ntx4rhmj",
+        "executable_name": "tool-kathy-equity-research-ntx4rhmj",
+        "supports_protocol": true,
+        "capabilities": [
+          "search",
+          "analyze",
+          "report"
+        ]
+      }
+    }
+  },
+  "manifest_file": "manifest.json"
+}
