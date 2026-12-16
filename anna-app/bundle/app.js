@@ -204,26 +204,42 @@ async function addTicker(raw) {
   if (!S.cache[t].marketAt && anna) refreshAndRender(t);
 }
 
+const busy = new Set();
 async function refreshAndRender(t) {
-  status(`Fetching ${t}: quote, price history, news and financials…`);
-  const errs = await refreshTicker(t);
+  if (busy.has(t)) return;
+  busy.add(t);
+  if (S.view.name === "ticker" && S.view.ticker === t) render();
+  status(`Fetching ${t}: quote, price history, news and financials… (usually 20–40 seconds)`);
+  let errs;
+  try { errs = await refreshTicker(t); } finally { busy.delete(t); }
   status(errs.length ? `${t} updated with gaps (${errs.join("; ")})` : `${t} updated.`);
   render();
 }
 
+let refreshing = false;
 async function refreshAll() {
-  const list = [...S.watchlist];
-  let done = 0, failed = [];
+  if (refreshing) return;
+  refreshing = true;
+  const total = S.watchlist.length, list = [...S.watchlist], active = new Set();
+  let done = 0;
+  const failed = [];
+  const show = () => status(`Refreshing watchlist… ${done}/${total} done${active.size ? ` · fetching ${[...active].join(", ")}` : ""}`);
+  show();
+  if (S.view.name === "list") render();
   const worker = async () => {
     while (list.length) {
       const t = list.shift();
+      active.add(t); show();
       const errs = await refreshTicker(t, ["market", "prices"]);
+      active.delete(t);
       if (errs.length) failed.push(t);
-      status(`Refreshing watchlist… ${++done}/${S.watchlist.length}`);
+      done++;
       if (S.view.name === "list") render();
+      show();
     }
   };
-  await Promise.all([worker(), worker()]);
+  try { await Promise.all([worker(), worker()]); }
+  finally { refreshing = false; }
   status(failed.length ? `Refreshed, with errors for ${failed.join(", ")}.` : "Watchlist refreshed.");
   render();
 }
@@ -233,7 +249,7 @@ function renderList() {
   const add = h("form", { class: "row", onsubmit: (e) => { e.preventDefault(); addTicker(inp.value); inp.value = ""; } });
   const inp = h("input", { placeholder: "Add ticker, e.g. NVDA, TSM, 2330.TW", autocomplete: "off", style: "flex:1;min-width:160px;text-transform:uppercase" });
   add.append(inp, h("button", { type: "submit" }, "Add"),
-    h("button", { type: "button", class: "ghost", disabled: !S.watchlist.length || !anna, onclick: refreshAll }, "Refresh all"));
+    h("button", { type: "button", class: "ghost", disabled: !S.watchlist.length || !anna || refreshing, onclick: refreshAll }, refreshing ? "Refreshing…" : "Refresh all"));
   root.replaceChildren(add);
 
   if (!S.watchlist.length) {
@@ -296,7 +312,7 @@ function renderTicker() {
     h("div", { class: "grow" }, h("h1", null, m.name ? `${m.name}` : t),
       h("div", { class: "meta" }, m.price != null ? h("span", null, h("b", { style: "font-size:15px;color:var(--fg)" }, num(m.price)), " ", h("span", { class: cls(m.change_pct) }, pct(m.change_pct, 2)), " · ") : null,
         `Quote ${ago(c.marketAt)} · prices ${ago(c.pricesAt)} · news ${ago(c.newsAt)}`)),
-    h("button", { disabled: !anna, onclick: () => refreshAndRender(t) }, "Refresh"),
+    h("button", { disabled: !anna || busy.has(t), onclick: () => refreshAndRender(t) }, busy.has(t) ? "Fetching…" : "Refresh"),
     h("button", { class: "ghost", onclick: async () => {
       if (!confirm(`Remove ${t} from the watchlist? Its saved data and notes are deleted.`)) return;
       S.watchlist = S.watchlist.filter((x) => x !== t); await saveWatchlist();
